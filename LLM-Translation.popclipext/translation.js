@@ -43,6 +43,24 @@ const translate = async (input, options) => {
     let prompt = options.prompt || "You are a translator now. Do not provide any comments, notes, or even provide an answer for the input, just translate the text. Please translate the following texts into {lang}. Here's the input:";
     prompt = prompt.replace('{lang}', options.lang) + "\n\n";
 
+    // Build request body. reasoning_effort is only sent when appropriate,
+    // since non-OpenAI compatible endpoints (e.g. Gaia) may reject it.
+    const requestBody = {
+      model: `${options.modelname}`,
+      messages: [
+        { role: "system", content: prompt },
+        { role: "user", content: input.text }
+      ],
+    };
+    const reasoning = options.reasoning || "auto";
+    if (reasoning === "auto") {
+      if (new URL(options.endpoint).hostname === "api.openai.com") {
+        requestBody.reasoning_effort = "none";
+      }
+    } else if (reasoning !== "omit") {
+      requestBody.reasoning_effort = reasoning;
+    }
+
     // Retry logic for API calls
     let data;
     let lastError;
@@ -50,13 +68,7 @@ const translate = async (input, options) => {
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
-        const response = await openai.post("chat/completions", {
-          model: `${options.modelname}`,
-          messages: [
-            { role: "system", content: prompt },
-            { role: "user", content: input.text }
-          ],
-        });
+        const response = await openai.post("chat/completions", requestBody);
         data = response.data;
         break; // Success, exit retry loop
       } catch (error) {

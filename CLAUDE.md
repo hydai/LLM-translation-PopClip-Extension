@@ -17,8 +17,8 @@ This is a PopClip extension that provides AI-powered translation functionality. 
 
 ### Key Files
 
-- `translation.js:6-31`: Main translation function that handles API calls to OpenAI-compatible endpoints
-- `Config.json:16-44`: Configuration options for API endpoint, model name, API key, and target language
+- `translation.js`: Main translation function that handles API calls to OpenAI-compatible endpoints
+- `Config.json`: Configuration options for API endpoint, model name (default `gpt-6-luna`), reasoning effort, API key, target language, and prompt
 
 ## Development Notes
 
@@ -38,7 +38,7 @@ This is a PopClip extension that provides AI-powered translation functionality. 
 - Uses OpenAI chat completions format
 - Supports custom API endpoints and models
 - Bearer token authentication via API key
-- Translation prompt is hardcoded in `translation.js:11`
+- Translation prompt is configurable via the `prompt` option
 
 ### No Build/Test Commands
 This project has no package.json, build scripts, or test frameworks. It's a simple PopClip extension that runs JavaScript directly.

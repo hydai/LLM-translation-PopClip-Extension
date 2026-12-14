@@ -26,7 +26,16 @@
       "label": "Model Name",
       "type": "string",
       "description": "The model name",
-      "default value": "gpt-4o-mini"
+      "default value": "gpt-6-luna"
+    },
+    {
+      "identifier": "reasoning",
+      "label": "Reasoning Effort",
+      "type": "multiple",
+      "description": "Auto: send 'none' to api.openai.com for fastest translation; send nothing to other endpoints (e.g. Gaia).",
+      "values": ["auto", "omit", "none", "low", "medium", "high"],
+      "value labels": ["Auto", "Don't send", "None", "Low", "Medium", "High"],
+      "default value": "auto"
     },
     {
       "identifier": "apikey",

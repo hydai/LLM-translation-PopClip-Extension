@@ -43,13 +43,21 @@ You have to provide an API key to use this extension. You can get it from the se
 
 #### Model Name
 
-You can choose the model you want to use for translation. The default is `gpt-4o-mini` for OpenAI, and `default` for Gaia.
+You can choose the model you want to use for translation. The default is `gpt-6-luna` for OpenAI, and `default` for Gaia.
 
 ##### Gaia
 * **Gaia:** you can use `default`
 
 ##### OpenAI (Default)
-* **OpenAI:** default model is `gpt-4o-mini`
+* **OpenAI:** default model is `gpt-6-luna` (the official replacement for the deprecated `gpt-4o-mini`). For higher quality translation, try `gpt-6.1-terra` (the replacement for the deprecated `gpt-5-mini`).
+
+#### Reasoning Effort
+
+Controls the `reasoning_effort` parameter sent to the API. Lower effort means faster translation.
+
+* **Auto (Default):** sends `none` when the endpoint is `api.openai.com`, and sends nothing for other endpoints (e.g. Gaia).
+* **Don't send:** never sends `reasoning_effort`. Use this if your provider rejects the parameter.
+* **None / Low / Medium / High:** always sends the chosen value.
 
 #### Target Language
 
